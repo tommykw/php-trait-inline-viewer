@@ -5,11 +5,19 @@
     <vendor>tommykw</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>com.jetbrains.php</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.tommykw.phptraitinlineviewer.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.tommykw.phptraitinlineviewer.startup.MyProjectActivity" />
+        <notificationGroup id="Trait Inline Viewer" displayType="BALLOON" isLogByDefault="false"/>
     </extensions>
+
+    <actions>
+        <action id="com.github.tommykw.phptraitinlineviewer.TraitInlineViewerAction"
+                class="com.github.tommykw.phptraitinlineviewer.TraitInlineViewerAction"
+                text="View PHP Trait Inline"
+
+                description="View PHP class with traits merged inline">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
